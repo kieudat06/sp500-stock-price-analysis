@@ -11,9 +11,9 @@
 | Tần suất | Theo ngày giao dịch |
 | Định dạng | CSV |
 | Phạm vi sử dụng | Từ ngày 01/01/2016 trở đi |
-| Số lượng biến | 8 |
+| Số lượng biến | 9 |
 | Dữ liệu gốc | `data/raw/data_raw.csv` |
-| Dữ liệu sau xử lý | `data/processed/data_processed.csv` |
+| Dữ liệu sau xử lý | `data/processed/data_clean.csv` |
 
 Bộ dữ liệu chứa thông tin giá cổ phiếu và khối lượng giao dịch của các mã cổ phiếu thuộc phạm vi dữ liệu S&P 500.
 
@@ -29,8 +29,10 @@ Mỗi dòng dữ liệu tương ứng với một mã cổ phiếu tại một n
 | High | float64 | USD/cổ phiếu | Giá cao nhất trong phiên giao dịch | Kaggle |
 | Low | float64 | USD/cổ phiếu | Giá thấp nhất trong phiên giao dịch | Kaggle |
 | Close | float64 | USD/cổ phiếu | Giá cổ phiếu tại thời điểm đóng cửa | Kaggle |
-| Adj Close | float64 | USD/cổ phiếu | Giá đóng cửa đã điều chỉnh theo các sự kiện doanh nghiệp, tùy phương pháp điều chỉnh của nguồn dữ liệu | Kaggle |
+| Adj Close | float64 | USD/cổ phiếu | Giá đóng cửa điều chỉnh (sau cổ tức, chia tách) | Kaggle |
 | Volume | int64 | Cổ phiếu | Tổng số cổ phiếu được giao dịch trong phiên | Kaggle |
+| GICS_Sector | string | Không có | Nhóm ngành cấp 1 theo chuẩn quốc tế GICS  | Yahoo Finance |
+
 
 **Ghi chú:**
 - `Ticker` và `Date` kết hợp để xác định một quan sát theo mã cổ phiếu và ngày giao dịch.
@@ -55,14 +57,17 @@ Dữ liệu gốc được lưu tại:
 
 Chương trình xử lý được xây dựng bằng Python và Pandas, lưu tại:
 
-`src/data_pipeline.py`
+`scripts/data_pipeline.py`
+`scripts/download_gspc.py`
+`scripts/add_gics_sector.py`
+
 
 Các bước thực hiện:
 
 1. Đọc dữ liệu từ file CSV gốc.
 2. Chuyển đổi cột `Date` sang kiểu ngày tháng.
 3. Lọc các bản ghi có ngày giao dịch từ 01/01/2016 trở đi.
-4. Giữ nguyên 8 cột dữ liệu ban đầu.
+4. Thêm cột GICS_Sector để phân loại nhóm ngành
 5. Xuất dữ liệu sau lọc sang `data/processed/data_processed.csv`.
 
 Dữ liệu gốc được giữ nguyên để phục vụ kiểm tra và tái lập quá trình xử lý.
@@ -76,7 +81,6 @@ Các nội dung cần kiểm tra bao gồm:
 | Missing Values | Phát hiện giá trị bị thiếu trong các cột |
 | Duplicates | Phát hiện các dòng dữ liệu trùng lặp |
 | Ticker-Date Duplicates | Kiểm tra các bản ghi trùng mã cổ phiếu và ngày giao dịch |
-| Data Types | Kiểm tra kiểu dữ liệu của từng biến |
 | Invalid Dates | Phát hiện ngày giao dịch không hợp lệ |
 | Invalid Prices | Kiểm tra giá cổ phiếu bằng 0 hoặc âm |
 | Invalid Volume | Kiểm tra khối lượng giao dịch âm |
@@ -90,7 +94,6 @@ Việc phân tích dữ liệu khám phá (EDA), xử lý giá trị thiếu, d�
 
 - Dữ liệu phản ánh biến động giá trong quá khứ, không đảm bảo khả năng dự báo chính xác trong tương lai.
 - Danh sách doanh nghiệp thuộc S&P 500 có thể thay đổi theo thời gian.
-- Dữ liệu hiện tại chưa có thông tin phân loại ngành GICS.
 - Dữ liệu chưa tích hợp các sự kiện kinh tế và yếu tố vĩ mô.
 - Các ngày không có giao dịch có thể không xuất hiện trong dữ liệu.
 

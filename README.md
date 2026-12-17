@@ -122,12 +122,12 @@ Cấu trúc dữ liệu:
 ```text
 data/
 ├── raw/
-│   ├── data_raw.csv
-│   └── gspc_historical.csv
+│   └── data_raw.csv
 │
 └── processed/
     ├── data_processed.csv
-    └── data_clean.csv
+    ├── data_clean.csv
+    └── gspc_historical.csv
 ```
 
 | File                  | Nội dung                            |

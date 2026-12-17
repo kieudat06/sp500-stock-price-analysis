@@ -3,8 +3,10 @@ import yfinance as yf
 from pathlib import Path
 from tqdm import tqdm
 
-input_path = Path("data/raw/data_raw.csv")
-output_path = Path("data/processed/data_clean.csv")
+# Them cot GICS_Sector vao Data_Processed.csv
+
+input_path = Path("data/processed/data_processed.csv")
+output_path = Path("data/processed/data_processed.csv")
 
 sector_map = {
     "Energy": "EN",
