@@ -1,0 +1,132 @@
+{
+  "created": "2026-12-18 21:22",
+  "last_data_date": "2026-02-20",
+  "horizon": 20,
+  "train_period": "2016-03-31 → 2022-12-01",
+  "test_period": "2023-01-03 → 2026-01-22",
+  "stock_numeric_features": [
+    "Return_1D",
+    "Return_60D",
+    "Return_1D_Lag1",
+    "Return_1D_Lag2",
+    "Return_5D_Lag5",
+    "Return_20D_Lag20",
+    "RSI_14",
+    "MACD",
+    "Volatility_20D",
+    "Volatility_60D",
+    "Range_20D",
+    "Volume_Ratio_20D",
+    "Log_Dollar_Volume_20D",
+    "Log_Amihud_20D",
+    "GSPC_Return_1D",
+    "GSPC_Return_5D",
+    "GSPC_Return_20D",
+    "GSPC_Volatility_20D",
+    "GSPC_Close_vs_SMA50",
+    "Beta_60D"
+  ],
+  "stock_categorical_features": [
+    "GICS_Sector"
+  ],
+  "gspc_features": [
+    "Return_1D",
+    "Return_5D",
+    "Return_20D",
+    "Return_60D",
+    "Return_1D_Lag1",
+    "Return_5D_Lag5",
+    "Return_20D_Lag20",
+    "Close_vs_SMA20",
+    "Close_vs_SMA50",
+    "SMA10_vs_SMA50",
+    "RSI_14",
+    "MACD_Hist",
+    "Volatility_20D",
+    "Volatility_60D",
+    "Range_20D",
+    "Volume_Ratio_20D"
+  ],
+  "best_stock_model": "LightGBM",
+  "stock_test_metrics": {
+    "Baseline": {
+      "MAE": 0.06553778789956523,
+      "RMSE": 0.09209627222183295,
+      "R2": -5.505358657842407e-07,
+      "Direction_Acc": 0.5592986515953896,
+      "IC": null,
+      "Thoi_gian_huan_luyen_(giay)": 1.7638843059539795
+    },
+    "Random Forest": {
+      "MAE": 0.06533646364565808,
+      "RMSE": 0.09171459916512154,
+      "R2": 0.008270845831128915,
+      "Direction_Acc": 0.5592513684304214,
+      "IC": 0.03272907417514597,
+      "Thoi_gian_huan_luyen_(giay)": 10.560006380081177
+    },
+    "LightGBM": {
+      "MAE": 0.06568079376408259,
+      "RMSE": 0.09230611637588061,
+      "R2": -0.004562805506184597,
+      "Direction_Acc": 0.5492078679186507,
+      "IC": 0.03341259967175765,
+      "Thoi_gian_huan_luyen_(giay)": 3.2021639347076416
+    }
+  },
+  "gspc_test_metrics": {
+    "Baseline": {
+      "MAE": 0.027733329669017644,
+      "RMSE": 0.03546895681962216,
+      "R2": -0.03515707730521456,
+      "Direction_Acc": 0.7284595300261096,
+      "Thoi_gian_huan_luyen_(giay)": 0.006998777389526367
+    },
+    "Random Forest": {
+      "MAE": 0.028947376098371027,
+      "RMSE": 0.03575847997868326,
+      "R2": -0.05212544433093158,
+      "Direction_Acc": 0.6788511749347258,
+      "Thoi_gian_huan_luyen_(giay)": 0.13878941535949707
+    },
+    "LightGBM": {
+      "MAE": 0.027716960985318374,
+      "RMSE": 0.03470041086359331,
+      "R2": 0.009216743910514968,
+      "Direction_Acc": 0.7297650130548303,
+      "Thoi_gian_huan_luyen_(giay)": 0.020101308822631836
+    }
+  },
+  "stock_params": {
+    "Random Forest": {
+      "n_estimators": 100,
+      "min_samples_leaf": 3000,
+      "max_samples": 0.3,
+      "max_features": 0.3,
+      "max_depth": 4
+    },
+    "LightGBM": {
+      "subsample": 0.9,
+      "reg_lambda": 0.0,
+      "num_leaves": 7,
+      "n_estimators": 100,
+      "min_child_samples": 200,
+      "max_depth": 6,
+      "learning_rate": 0.01,
+      "colsample_bytree": 0.6
+    }
+  },
+  "sector_names": {
+    "EN": "Năng lượng",
+    "MAT": "Nguyên vật liệu",
+    "IND": "Công nghiệp",
+    "CS": "Tiêu dùng thiết yếu",
+    "CD": "Tiêu dùng không thiết yếu",
+    "HC": "Y tế",
+    "FIN": "Tài chính",
+    "IT": "Công nghệ thông tin",
+    "COM": "Dịch vụ truyền thông",
+    "UT": "Tiện ích",
+    "RE": "Bất động sản"
+  }
+}
