@@ -8,6 +8,12 @@ PROCESSED_PATH = BASE_DIR / "data" / "processed" / "data_processed.csv"
 
 
 def load_data():
+    # Chưa có file gốc thì hướng dẫn chạy bước tải Kaggle
+    if not RAW_PATH.exists():
+        print(f"LỖI: Chưa có file {RAW_PATH}")
+        print("   Hãy chạy trước: python scripts/download_kaggle.py")
+        raise SystemExit(1)
+
     return pd.read_csv(RAW_PATH)
 
 
@@ -43,6 +49,7 @@ def save_data(df):
 
 
 def main():
+    print("BƯỚC 1: LỌC DỮ LIỆU TỪ NĂM 2016")
     df = load_data()
 
     print("Số dòng dữ liệu RAW:", len(df))
