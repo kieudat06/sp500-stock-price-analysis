@@ -1,5 +1,3 @@
-# sp500-stock-price-analysis
-
 # S&P 500 Stock Price Analysis
 
 Dự án phân tích dữ liệu giá cổ phiếu thuộc chỉ số S&P 500 trong giai đoạn 2016–2026 bằng Python.
@@ -24,7 +22,7 @@ pip install -r requirements.txt
 Sau khi cài thư viện và chuẩn bị Kaggle token (mục 3), chỉ cần chạy từ thư mục gốc:
 
 ```bash
-python run_all.py
+python run_scripts.py
 ```
 
 `run_all.py` sẽ chạy lần lượt 4 bước:
@@ -47,28 +45,8 @@ Nếu một bước bị lỗi, chương trình dừng lại, in lý do bằng t
 
 **Lưu ý:** Cả 3 bước 0, 2, 3 đều cần Internet. Bước 3 truy vấn ngành của từng mã nên có thể mất vài phút.
 
-## 3. Lấy Kaggle API token (chỉ làm 1 lần)
 
-Bước 0 cần token Kaggle để tải dữ liệu tự động.
-
-1. Đăng nhập https://www.kaggle.com (tạo tài khoản miễn phí nếu chưa có).
-2. Vào https://www.kaggle.com/settings, kéo xuống mục **API**.
-3. Chọn **một** trong hai cách:
-   * **Cách A (khuyên dùng):** bấm **Generate New Token**, copy chuỗi token (dạng `KGAT_...`), tạo file `kaggle_token.txt` ở thư mục gốc dự án và dán chuỗi đó vào.
-   * **Cách B:** bấm **Create Legacy API Key**, trình duyệt tải về file `kaggle.json`. Chép file này vào thư mục gốc dự án.
-
-```text
-sp500-stock-price-analysis/
-├── kaggle_token.txt   <- Cách A
-├── kaggle.json        <- hoặc Cách B
-└── run_all.py
-```
-
-Nếu chưa tạo file, khi chạy script sẽ hỏi để bạn dán token trực tiếp và có thể lưu lại cho lần sau. Script cũng dùng được token đã có sẵn trên máy (`~/.kaggle/kaggle.json`, `~/.kaggle/access_token` hoặc biến môi trường `KAGGLE_API_TOKEN`).
-
-> ⚠️ `kaggle_token.txt` và `kaggle.json` đã nằm trong `.gitignore` nên không bị đẩy lên GitHub. Không gửi token cho người khác.
-
-## 4. Chạy riêng từng bước
+## 3. Chạy riêng từng bước
 
 Mỗi script vẫn chạy độc lập được (từ thư mục gốc dự án):
 
@@ -81,12 +59,11 @@ python scripts/add_gics_sector.py   # Bước 3: thêm cột GICS_Sector
 
 ### Bước 0: Tải dữ liệu gốc từ Kaggle
 
-* Tải bộ dữ liệu [S&P 500 Historical Data](https://www.kaggle.com/datasets/jacksaleeby/s-and-p500-historical-data) bằng Kaggle API.
+* Tải bộ dữ liệu [S&P 500 Historical Data](https://www.kaggle.com/datasets/jacksaleeby/s-and-p500-historical-data)
 * Giải nén, đổi tên file CSV thành `data_raw.csv` và đặt vào `data/raw/`.
 * Kiểm tra file có đủ các cột `Ticker, Date, Open, High, Low, Close, Adj Close, Volume`.
 * Nếu đã có `data/raw/data_raw.csv` thì bỏ qua (không tải lại).
 
-> Không dùng được Kaggle API? Có thể tải tay file trên Kaggle, giải nén, đổi tên thành `data_raw.csv` và đặt vào `data/raw/`. Bước 0 sẽ tự bỏ qua.
 
 ### Bước 1: Lọc dữ liệu từ năm 2016
 
