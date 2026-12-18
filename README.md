@@ -110,7 +110,7 @@ Script thực hiện:
 **Kết quả:**
 
 ```text
-data/processed/data_clean.csv
+data/processed/data_processed.csv
 ```
 
 Bước này yêu cầu kết nối Internet. Một số mã cổ phiếu có thể không lấy được thông tin ngành.
@@ -126,7 +126,6 @@ data/
 │
 └── processed/
     ├── data_processed.csv
-    ├── data_clean.csv
     └── gspc_historical.csv
 ```
 
@@ -135,7 +134,6 @@ data/
 | `data_raw.csv`        | Dữ liệu cổ phiếu gốc                |
 | `data_processed.csv`  | Dữ liệu cổ phiếu từ năm 2016        |
 | `gspc_historical.csv` | Dữ liệu lịch sử chỉ số S&P 500      |
-| `data_clean.csv`      | Dữ liệu cổ phiếu được bổ sung ngành |
 
 ## 5. Chạy toàn bộ quy trình
 

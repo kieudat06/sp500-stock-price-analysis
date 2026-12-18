@@ -34,6 +34,7 @@ Mỗi dòng dữ liệu tương ứng với một mã cổ phiếu tại một n
 | GICS_Sector | string | Không có | Nhóm ngành cấp 1 theo chuẩn quốc tế GICS  | Yahoo Finance |
 
 
+ 
 **Ghi chú:**
 - `Ticker` và `Date` kết hợp để xác định một quan sát theo mã cổ phiếu và ngày giao dịch.
 - `Open`, `High`, `Low`, `Close` là các biến mô tả biến động giá trong phiên.
