@@ -8,7 +8,7 @@
 | Mục | Nội dung |
 |---|---|
 | Tên nhóm / Mã nhóm | 3 |
-| Nhóm review chéo với | …… |
+| Nhóm review chéo với | 5 |
 | Ngày thực hiện peer review | 18/12/2026 |
 | Sản phẩm được review | `BT3_Visualization.ipynb` (thư mục gốc repo), `notebooks/BT3_EDA_explore.ipynb`, hình trong `data/dashboard/` |
 | Repo | https://github.com/kieudat06/sp500-stock-price-analysis |
@@ -17,12 +17,12 @@
 
 | STT | Họ và tên | MSSV | Vai trò / Nhiệm vụ chính trong Bài tập 3 | Tỉ lệ đóng góp (%) |
 |---|---|---|---|---|
-| 1 | Kiều Trung Đạt | 24648621 | …… | …… |
-| 2 | Nguyễn Thị Mỹ Quyên | 24650281 | …… | …… |
-| 3 | Nguyễn Hương Duyên | 24649651 | …… | …… |
-| 4 | Nguyễn Hoàng Đức Anh | 24649531  | …… | …… |
-| 5 | Nguyễn Thành An | 24669441 | …… | …… |
-| 6 | Hà Huy Dũng | 24670401 | …… | …… |
+| 1 | Kiều Trung Đạt | 24648621 | Hiện thực hóa các biểu đồ | 100 |
+| 2 | Nguyễn Thị Mỹ Quyên | 24650281 | Đề xuất biểu đồ | 100 |
+| 3 | Nguyễn Hương Duyên | 24649651 | Lên ý tưởng | 80 |
+| 4 | Nguyễn Hoàng Đức Anh | 24649531  | Đưa ra nhận xét | 80 |
+| 5 | Nguyễn Thành An | 24669441 | Đưa ra nhận xét | 75 |
+| 6 | Hà Huy Dũng | 24670401 | Lên ý tưởng | 85 |
 
 ---
 
@@ -32,7 +32,7 @@ Ghi lại nguyên văn hoặc tóm tắt từng góp ý, sau đó ghi rõ nhóm 
 
 | # | Biểu đồ / phần được góp ý | Nội dung góp ý | Quyết định (Chấp nhận / Chấp nhận một phần / Không chấp nhận) | Lý do | Điều chỉnh đã làm (vị trí trong notebook) |
 |---|---|---|---|---|---|
-| 1 | Histogram theo ngày/tháng | Không đánh giá được trực quan bộ dữ liệu lớn trải dài nhiều ngày | Bỏ | …… | Đã loại bỏ khỏi notebook |
+| 1 | Histogram theo ngày/tháng | Không đánh giá được trực quan bộ dữ liệu lớn trải dài nhiều ngày | Bỏ | Khó khai thác đánh giá | Đã loại bỏ khỏi notebook |
 
 
 ---
