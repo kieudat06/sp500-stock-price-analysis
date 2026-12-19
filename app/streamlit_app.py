@@ -66,7 +66,7 @@ def download_from_yahoo(symbol):
     """Tải 1 năm dữ liệu ngày từ Yahoo Finance. Trả về DataFrame hoặc None nếu lỗi."""
     try:
         import yfinance as yf
-        data = yf.download(symbol, period="1y", auto_adjust=False, progress=False)
+        data = yf.download(symbol, period="1y", auto_adjust=True, progress=False)  # giá đã điều chỉnh cổ tức & chia tách, giống dữ liệu Kaggle
     except Exception:
         return None
     if data is None or len(data) == 0:
@@ -149,7 +149,9 @@ with st.sidebar:
                "Yahoo Finance cho dữ liệu mới nhất nhưng có thể lỗi khi mất mạng.")
     st.divider()
     st.markdown(f"**Mô hình huấn luyện trên:** {info['train_period']}  \n**Kiểm tra (Test):** {info['test_period']}")
-    st.markdown(f"**Mô hình tốt nhất trên Test:** {best}")
+    st.markdown(f"**Mô hình được chọn (theo walk-forward CV):** {best}")
+    st.caption("Mô hình được chọn trước khi xem Test. Trên Test, Random Forest và LightGBM gần như ngang nhau "
+               "(RF nhỉnh hơn chút về RMSE), xem tab Thông tin mô hình.")
 
 st.warning(
     f"⚠️ **Giới hạn dự đoán.** Trên tập Test, mô hình {best} có R² = {best_metrics['R2']:.3f} "
@@ -280,4 +282,4 @@ One-Hot ngành), cùng feature, huấn luyện trên {info['train_period']}, ki�
     st.markdown("**Feature của mô hình cổ phiếu:** " + ", ".join(f"`{f}`" for f in info["stock_numeric_features"] + info["stock_categorical_features"]))
     st.markdown("**Feature của mô hình ^GSPC:** " + ", ".join(f"`{f}`" for f in info["gspc_features"]))
     st.info("Giới hạn: lợi suất 20 phiên chịu tác động lớn của tin tức (kết quả kinh doanh, vĩ mô) mà dữ liệu giá không chứa; "
-            "dữ liệu chỉ gồm các mã đang nằm trong S&P 500 (survivorship bias); lợi suất chưa gồm cổ tức.")
+            "dữ liệu chỉ gồm các mã đang nằm trong S&P 500 (survivorship bias); giá dùng để tính lợi suất là giá đã điều chỉnh cổ tức và chia tách tại ngày thu thập dữ liệu.")

@@ -19,8 +19,8 @@ import importlib
 import sys
 import time
 
-# Cho phép import các file trong thư mục scripts/
-sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+# Cho phép import các file cùng thư mục scripts/ với file này
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # (tên file trong scripts/, mô tả)
 CAC_BUOC = [
@@ -39,7 +39,7 @@ def main():
         try:
             tu_buoc = int(sys.argv[sys.argv.index("--tu-buoc") + 1])
         except (IndexError, ValueError):
-            print("Cách dùng đúng: python run_scripts.py --tu-buoc 2  (số từ 0 đến 3)")
+            print("Cách dùng đúng: python scripts/run_scripts.py --tu-buoc 2  (số từ 0 đến 3)")
             raise SystemExit(1)
 
     bat_dau = time.time()
@@ -72,7 +72,8 @@ def main():
 
         print(f"Xong bước {so_buoc}\n")
 
-
+    tong_thoi_gian = time.time() - bat_dau
+    print(f"HOÀN TẤT. Tổng thời gian: {tong_thoi_gian / 60:.1f} phút")
 
 
 if __name__ == "__main__":
