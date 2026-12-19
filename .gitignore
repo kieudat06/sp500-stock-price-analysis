@@ -230,4 +230,4 @@ data/raw/*.parquet
 # data/raw/data_raw.csv
 # data/processed/data_processed.csv*.csv
 
-kaggle_token.txt
+!data/raw/gics_sector_map.csv
