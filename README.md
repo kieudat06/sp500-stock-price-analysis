@@ -20,7 +20,7 @@ pip install -r requirements.txt
 Chạy từ thư mục gốc dự án (cần Internet, **không cần tài khoản hay token Kaggle**):
 
 ```bash
-python run_scripts.py
+python scrpits/run_scripts.py
 ```
 
 Lệnh này chạy lần lượt 4 bước:
