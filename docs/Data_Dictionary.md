@@ -25,7 +25,7 @@
 | `gspc_historical.csv` | `data/processed/` | `scripts/download_gspc.py` | Lịch sử chỉ số S&P 500 (`^GSPC`) |
 | `bt2_chat_luong_du_lieu.xlsx` | `report/` | `notebooks/BT2_DataCollection.ipynb` | Các bảng đánh giá chất lượng dữ liệu (Excel) |
 
-Các file trong `data/raw/` và `data/processed/` không đưa lên GitHub vì dung lượng lớn; chạy `python run_scripts.py` để tạo lại.
+Các file trong `data/raw/` và `data/processed/` không đưa lên GitHub vì dung lượng lớn; chạy `python scripts/run_scripts.py` để tạo lại.
 
 ## 3. Từ điển dữ liệu – `data_processed.csv` (cổ phiếu)
 
@@ -59,7 +59,7 @@ Các file trong `data/raw/` và `data/processed/` không đưa lên GitHub vì d
 
 ## 5. Quy trình thu thập và tổ chức
 
-Chạy `python run_scripts.py` ở thư mục gốc (chi tiết trong README):
+Chạy `python scripts/run_scripts.py` ở thư mục gốc (chi tiết trong README):
 
 1. `scripts/download_kaggle.py`: tải bộ dữ liệu công khai từ Kaggle (không cần token), kiểm tra đủ cột, lưu `data/raw/data_raw.csv`.
 2. `scripts/data_pipeline.py`: chuyển `Date` sang kiểu ngày, báo lỗi nếu có ngày sai, giữ dữ liệu từ 01/01/2016, lưu `data/processed/data_processed.csv`.

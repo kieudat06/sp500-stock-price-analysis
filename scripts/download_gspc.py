@@ -67,7 +67,7 @@ def main():
     df = tai_gspc()
     if len(df) == 0:
         print("LỖI: Không tải được dữ liệu ^GSPC sau", SO_LAN_THU, "lần thử.")
-        print("   Hãy kiểm tra kết nối Internet rồi chạy lại: python run_scripts.py --tu-buoc 2")
+        print("   Hãy kiểm tra kết nối Internet rồi chạy lại: python scripts/run_scripts.py --tu-buoc 2")
         raise SystemExit(1)
 
     df = chuan_hoa_cot(df)

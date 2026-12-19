@@ -7,9 +7,9 @@ CHẠY TOÀN BỘ QUY TRÌNH DỮ LIỆU BẰNG 1 LỆNH (không cần tài kho�
     Bước 3: Thêm cột ngành GICS           -> data/processed/data_processed.csv
 
 Cách chạy (từ thư mục gốc của dự án):
-    python run_scripts.py                # chạy tất cả
-    python run_scripts.py --tu-buoc 2    # chạy tiếp từ bước 2 (khi bước 2 bị lỗi)
-    python run_scripts.py --force        # tải lại dữ liệu Kaggle dù đã có file
+    python scripts/run_scripts.py                # chạy tất cả
+    python scripts/run_scripts.py --tu-buoc 2    # chạy tiếp từ bước 2 (khi bước 2 bị lỗi)
+    python scripts/run_scripts.py --force        # tải lại dữ liệu Kaggle dù đã có file
 
 Mỗi script trong thư mục scripts/ vẫn chạy riêng lẻ được.
 """
@@ -60,14 +60,14 @@ def main():
             if loi.code in (None, 0):
                 continue
             # Script con đã in lý do lỗi, ở đây chỉ báo dừng ở bước nào
-            print(f"DỪNG ở bước {so_buoc} ({mo_ta}). Sửa lỗi rồi chạy: python run_scripts.py --tu-buoc {so_buoc}")
+            print(f"DỪNG ở bước {so_buoc} ({mo_ta}). Sửa lỗi rồi chạy: python scripts/run_scripts.py --tu-buoc {so_buoc}")
             raise SystemExit(1)
         except ImportError as loi:
             print(f"\nDỪNG ở bước {so_buoc}: thiếu thư viện ({loi}). Hãy chạy: pip install -r requirements.txt")
             raise SystemExit(1)
         except Exception as loi:
             print(f"\nDỪNG ở bước {so_buoc} ({mo_ta}) vì lỗi: {loi}")
-            print(f"   Sửa lỗi rồi chạy: python run_scripts.py --tu-buoc {so_buoc}")
+            print(f"   Sửa lỗi rồi chạy: python scripts/run_scripts.py --tu-buoc {so_buoc}")
             raise SystemExit(1)
 
         print(f"Xong bước {so_buoc}\n")
