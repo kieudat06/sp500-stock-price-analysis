@@ -20,7 +20,7 @@ pip install -r requirements.txt
 Chạy từ thư mục gốc dự án (cần Internet, **không cần tài khoản hay token Kaggle**):
 
 ```bash
-python scrpits/run_scripts.py
+python scripts/run_scripts.py
 ```
 
 Lệnh này chạy lần lượt 4 bước:
@@ -35,8 +35,8 @@ Lệnh này chạy lần lượt 4 bước:
 Tùy chọn:
 
 ```bash
-python run_scripts.py --tu-buoc 2   # chạy tiếp từ bước 2 (khi bước trước đã xong)
-python run_scripts.py --force       # tải lại dữ liệu Kaggle dù đã có data_raw.csv
+python scripts/run_scripts.py --tu-buoc 2   # chạy tiếp từ bước 2 (khi bước trước đã xong)
+python scripts/run_scripts.py --force       # tải lại dữ liệu Kaggle dù đã có data_raw.csv
 ```
 
 Nếu một bước lỗi, chương trình dừng và in ra bước cần chạy lại. Mỗi script trong `scripts/` cũng chạy riêng được, ví dụ `python scripts/download_gspc.py`. Bước 3 truy vấn ngành của từng mã nên có thể mất vài phút.
@@ -98,9 +98,9 @@ sp500-stock-price-analysis/
 │   ├── data_pipeline.py
 │   ├── download_gspc.py
 │   ├── add_gics_sector.py
-│   └── bt4_features.py           # Hàm tạo feature dùng chung cho notebook BT4 và app
+│   ├── bt4_features.py           # Hàm tạo feature dùng chung cho notebook BT4 và app
+│   └── run_scripts.py            # Chạy toàn bộ bước tải và xử lý dữ liệu
 ├── slides/                       # Slide thuyết trình
-├── run_scripts.py                # Chạy toàn bộ bước tải và xử lý dữ liệu
 ├── requirements.txt
 └── README.md
 ```
